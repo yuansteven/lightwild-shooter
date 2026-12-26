@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const WebSocket = require('ws');
 const server = http.createServer((req,res)=>{
-  const file = new URL(req.url, 'http://localhost').pathname === '/' ? 'multiplayer.html' : new URL(req.url, 'http://localhost').pathname.slice(1);
+  const file = new URL(req.url, 'http://localhost').pathname === '/' ? 'single.html' : new URL(req.url, 'http://localhost').pathname.slice(1);
   const full = path.join(__dirname,file);
   if(!fs.existsSync(full)) return res.writeHead(404).end();
   res.writeHead(200,{'Content-Type':file.endsWith('.html')?'text/html':'application/javascript'});res.end(fs.readFileSync(full));
